@@ -134,3 +134,5 @@
 .dots {
 	@apply absolute size-13 md:size-auto -z-1;
 }
+
+@custom-variant hover (&:hover);
