@@ -13,7 +13,7 @@ const cards: { name: string; desc: string; Icon: SvgComponent }[] = [
 	},
 	{
 		name: "Chatbots",
-		desc: "Reach Customers 24/7 with WhatsApp or Telegram Bots",
+		desc: "Reach Customers 24/7 with tailored Chatbots",
 		Icon: ChatbotImg,
 	},
 	{
@@ -23,7 +23,7 @@ const cards: { name: string; desc: string; Icon: SvgComponent }[] = [
 	},
 	{
 		name: "Business Software",
-		desc: "Custom administrative Software Solutions",
+		desc: "Automate business processes with custom solutions",
 		Icon: BusinessImg,
 	},
 ];
@@ -40,16 +40,16 @@ const cards: { name: string; desc: string; Icon: SvgComponent }[] = [
 			</p>
 		</div>
 		<ul class='grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 lg:gap-12'>
-			{
-				cards.map(({ name, desc, Icon }) => (
-					<li class='bg-brand-bright px-3 py-5 md:p-6 lg:p-9 shadow-card flex flex-col gap-3 md:gap-4 lg:gap-7 items-center'>
-						<Icon class='h-10 md:h-auto max-w-full' />
-						<span class='subtitle text-center'>{name}</span>
-						<span class='text-center'>{desc}</span>
-					</li>
-				))
-			}
+			{cards.map(({ name, desc, Icon }) => (
+				<li class='bg-brand-bright px-3 py-5 md:p-6 lg:p-9 shadow-card flex flex-col gap-3 md:gap-4 lg:gap-7 items-center'>
+					<Icon class='h-10 md:h-auto max-w-full' />
+					<span class='subtitle text-center'>{name}</span>
+					<span class='text-center'>{desc}</span>
+				</li>
+			))}
 		</ul>
-		<a href='/#contact' class='btn-primary'>Request A Service</a>
+		<a href='/#contact' class='btn-primary'>
+			Request A Service
+		</a>
 	</div>
 </section>

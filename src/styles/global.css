@@ -3,6 +3,7 @@
 @theme {
 	--default-font-family: "Outfit", "sans-serif";
 	--font-outfit: var(--default-font-family);
+	--font-lora: "Lora", serif;
 
 	/* COLORS */
 	--color-brand-bright: #f7f7f7;

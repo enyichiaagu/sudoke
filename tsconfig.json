@@ -3,7 +3,6 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"types": ["@sanity/astro/module"],
 		"paths": {
 			"@images/*": ["./src/images/*"],
 			"@components/*": ["./src/components/*"],

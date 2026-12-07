@@ -15,34 +15,34 @@ const testimonials: {
 		name: "Tope Azeez",
 		position: "Manager",
 		company: "Lemon Fresh Services",
-		company_url: "#",
-		review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
+		company_url: "https://aguxpress.com",
+		review: "I always recommend Sudoké for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
 		pfp: photo,
 	},
-	{
-		name: "Tope Azeez",
-		position: "Manager",
-		company: "Lemon Fresh Services",
-		company_url: "#",
-		review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
-		pfp: photo,
-	},
-	{
-		name: "Tope Azeez",
-		position: "Manager",
-		company: "Lemon Fresh Services",
-		company_url: "#",
-		review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
-		pfp: photo,
-	},
-	{
-		name: "Tope Azeez",
-		position: "Manager",
-		company: "Lemon Fresh Services",
-		company_url: "#",
-		review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
-		pfp: photo,
-	},
+	// {
+	// 	name: "Tope Azeez",
+	// 	position: "Manager",
+	// 	company: "Lemon Fresh Services",
+	// 	company_url: "#",
+	// 	review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
+	// 	pfp: photo,
+	// },
+	// {
+	// 	name: "Tope Azeez",
+	// 	position: "Manager",
+	// 	company: "Lemon Fresh Services",
+	// 	company_url: "#",
+	// 	review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
+	// 	pfp: photo,
+	// },
+	// {
+	// 	name: "Tope Azeez",
+	// 	position: "Manager",
+	// 	company: "Lemon Fresh Services",
+	// 	company_url: "#",
+	// 	review: "I always recommend sudoke for any of your software needs. They simply do it best. Without them our company will not be where we are today.",
+	// 	pfp: photo,
+	// },
 ];
 ---
 
@@ -55,30 +55,33 @@ const testimonials: {
 			</p>
 		</div>
 		<ul class='text-start carousel pb-18'>
-			{
-				testimonials.map(
-					({ company, company_url, name, pfp, position, review }) => (
-						<li class='bg-brand-bright basis-17/20 max-w-80 md:max-w-none md:basis-98 shrink-0 snap-center shadow-card'>
-							<div class='bg-brand-neutral-02 p-4 md:p-6 flex gap-4 md:gap-6'>
-								<span class='block size-20'>
-									<Image
-										src={pfp}
-										alt={`Profile Photo of ${name}`}
-									/>
+			{testimonials.map(
+				({ company, company_url, name, pfp, position, review }) => (
+					<li class='bg-brand-bright basis-17/20 max-w-80 md:max-w-none md:basis-98 shrink-0 snap-center shadow-card'>
+						<div class='bg-brand-neutral-02 p-4 md:p-6 flex gap-4 md:gap-6'>
+							<span class='block size-20'>
+								<Image
+									src={pfp}
+									alt={`Profile Photo of ${name}`}
+								/>
+							</span>
+							<span>
+								<span class='subtitle block'>{name}</span>
+								<span class='block'>{position}</span>
+								<span class='block'>
+									<a
+										href={company_url}
+										class='text-brand-primary-05 hover:text-brand-primary-07'
+									>
+										{company}
+									</a>
 								</span>
-								<span>
-									<span class='subtitle block'>{name}</span>
-									<span class='block'>{position}</span>
-									<span class='block'>
-										<a href={company_url}>{company}</a>
-									</span>
-								</span>
-							</div>
-							<div class='p-4 md:p-6'>{review}</div>
-						</li>
-					),
-				)
-			}
+							</span>
+						</div>
+						<div class='p-4 md:p-6'>{review}</div>
+					</li>
+				),
+			)}
 		</ul>
 		<!-- <div class='mt-6 flex gap-6 justify-center'>
 			<button class='btn-primary px-2.5'
@@ -95,6 +98,7 @@ const testimonials: {
 
 	.carousel {
 		anchor-name: --carousel-anchor;
+		justify-content: safe center;
 		@apply flex gap-4 md:gap-12 overflow-x-scroll scrollbar-none snap-x snap-mandatory scroll-smooth relative w-dvw sm:w-auto right-3 sm:right-0 px-3 sm:px-0;
 
 		&::scroll-button(*) {

@@ -9,58 +9,57 @@ const projects: {
 }[] = [
 	{
 		title: "AguXpress",
-		desc: "We revamped the official AguXpress Website for their customers, in addition to other features we added.",
+		desc: "We revamped the official AguXpress Website. We also added functionality for logistics order tracking, and publishing blog articles.",
 		url: "https://www.aguxpress.com",
 		img: aguxpress,
 	},
-	{
-		title: "Lemon Fresh",
-		desc: "We revamped the official AguXpress Website for their customers, in addition to other features we added.",
-		url: "https://www.aguxpress.com",
-		img: aguxpress,
-	},
-	{
-		title: "Lemon Fresh",
-		desc: "We revamped the official AguXpress Website for their customers, in addition to other features we added.",
-		url: "https://www.aguxpress.com",
-		img: aguxpress,
-	},
+	// {
+	// 	title: "Lemon Fresh",
+	// 	desc: "We revamped the official AguXpress Website for their customers, in addition to other features we added.",
+	// 	url: "https://www.aguxpress.com",
+	// 	img: aguxpress,
+	// },
+	// {
+	// 	title: "Lemon Fresh",
+	// 	desc: "We revamped the official AguXpress Website for their customers, in addition to other features we added.",
+	// 	url: "https://www.aguxpress.com",
+	// 	img: aguxpress,
+	// },
 ];
 ---
 
 <section class='bg-brand-primary-01 sect' id='projects'>
-	<div class='sect-content text-center'>
-		<div>
+	<div class='sect-content text-center items-center'>
+		<div class='w-full'>
 			<h2 class='heading-1 text-brand-primary-07'>Portfolio</h2>
 			<p class='subtitle mt-3'>
 				Here are some projects we have worked on so far
 			</p>
 		</div>
+
 		<ul
-			class='grid sm:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-12 text-start'
+			class=`grid ${projects.length > 1 ? "sm:grid-cols-2 xl:grid-cols-4" : "max-w-xl"} gap-8 md:gap-12 text-start`
 		>
-			{
-				projects.map(({ title, desc, img, url }) => (
-					<li class='bg-brand-bright shadow-card hover:shadow-hover hover:bg-brand-primary-02 cursor-pointer transition duration-300 group first-span'>
-						<div class='relative max-h-70 overflow-hidden'>
-							<Image
-								src={img}
-								class='group-hover:scale-110 duration-300 ease-in'
-								alt={`Screenshot of ${title} project`}
-							/>
-							<div class='bg-brand-secondary absolute inset-0 bg-brand-secondary-03/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300'>
-								<a class='btn-primary shadow-none' href={url}>
-									Visit Project
-								</a>
-							</div>
+			{projects.map(({ title, desc, img, url }) => (
+				<li class='bg-brand-bright shadow-card hover:shadow-hover hover:bg-brand-primary-02 cursor-pointer transition duration-300 group first-span'>
+					<div class='relative max-h-70 overflow-hidden'>
+						<Image
+							src={img}
+							class='group-hover:scale-110 duration-300 ease-in'
+							alt={`Screenshot of ${title} project`}
+						/>
+						<div class='bg-brand-secondary absolute inset-0 bg-brand-secondary-03/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300'>
+							<a class='btn-primary shadow-none' href={url}>
+								Visit Project
+							</a>
 						</div>
-						<div class='p-5 md:p-9'>
-							<span class='block mb-2.5 subtitle'>{title}</span>
-							<span class='block'>{desc}</span>
-						</div>
-					</li>
-				))
-			}
+					</div>
+					<div class='p-5 md:p-9'>
+						<span class='block mb-2.5 subtitle'>{title}</span>
+						<span class='block'>{desc}</span>
+					</div>
+				</li>
+			))}
 		</ul>
 	</div>
 </section>

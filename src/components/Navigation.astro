@@ -5,44 +5,66 @@ import Close from "@images/close.svg";
 import { navLinks } from "@data/navigation";
 ---
 
-<header
-	class='sect py-2 md:py-4 shadow-panel sticky top-0 z-1 bg-brand-bright/70 backdrop-blur-md flex justify-center'
->
-	<nav class='flex-row items-center justify-between sect-content w-full'>
-		<a href='/'>
-			<img alt="Sudoke's Logo" src={logo.src} width={90} />
-		</a>
-		<dialog
-			id='menu'
-			closedby='any'
-			class='inset-auto right-0 top-0 h-screen md:h-full p-5 bg-brand-bright max-h-none'
-		>
-			<button
-				aria-label='Close Menu'
-				class='block ml-auto md:hidden'
-				onclick='menu.close()'
+<>
+	<header class='sect py-2 md:py-4 shadow-panel sticky top-0 z-1 flex justify-center bg-brand-bright/50'>
+		<div class='glass-effect size-full absolute inset-0' />
+		<nav class='flex-row items-center justify-between sect-content w-full relative'>
+			<a href='/'>
+				<img alt="Sudoke's Logo" src={logo.src} width={90} />
+			</a>
+			<dialog
+				id='menu'
+				closedby='any'
+				class='inset-auto right-0 top-0 h-screen md:h-full p-5 bg-brand-bright max-h-none'
 			>
-				<Close class='size-9' />
-			</button>
-			<ul class='flex flex-col md:flex-row gap-6 mt-8 md:mt-0'>
-				{
-					navLinks.map(({ name, href }) => (
+				<button
+					aria-label='Close Menu'
+					class='block ml-auto md:hidden'
+					onclick='menu.close()'
+				>
+					<Close class='size-9' />
+				</button>
+				<ul class='flex flex-col md:flex-row gap-6 mt-8 md:mt-0'>
+					{navLinks.map(({ name, href }) => (
 						<li class='text-right'>
 							<a href={href} onclick='menu.close()'>
 								{name}
 							</a>
 						</li>
-					))
-				}
-			</ul>
-		</dialog>
-		<button
-			class='md:hidden cursor-pointer'
-			onclick='menu.showModal()'
-			aria-label='Open Navigation Bar'><Menu class='size-9' /></button
-		>
-	</nav>
-</header>
+					))}
+				</ul>
+			</dialog>
+			<button
+				class='md:hidden cursor-pointer'
+				onclick='menu.showModal()'
+				aria-label='Open Navigation Bar'
+			>
+				<Menu class='size-9' />
+			</button>
+		</nav>
+	</header>
+
+	<svg class='hidden'>
+		<title>Distorted Glass</title>
+		<defs>
+			<filter id='fractal-noise-glass'>
+				<feTurbulence
+					type='fractalNoise'
+					baseFrequency='0.12 0.12'
+					numOctaves='1'
+					result='warp'
+				></feTurbulence>
+				<feDisplacementMap
+					xChannelSelector='R'
+					yChannelSelector='G'
+					scale='30'
+					in='SourceGraphic'
+					in2='warp'
+				/>
+			</filter>
+		</defs>
+	</svg>
+</>
 
 <style>
 	@reference "../styles/global.css";
@@ -93,5 +115,18 @@ import { navLinks } from "@data/navigation";
 		&:has(dialog[open]) {
 			@apply overflow-hidden;
 		}
+	}
+
+	.glass-effect {
+		background: rgba(0, 0, 0, 0.2);
+		background: repeating-radial-gradient(
+			circle at 50%50%,
+			rgb(255 255 255 / 0),
+			rgba(255, 255, 255, 0.2) 10px,
+			rgb(255 255 255) 31px
+		);
+		filter: url(#fractal-noise-glass);
+		background-size: 6px 6px;
+		backdrop-filter: blur(0px);
 	}
 </style>
