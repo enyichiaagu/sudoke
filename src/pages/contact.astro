@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Contact from "@components/Contact.astro";
+import "../styles/global.css";
+
+const pageTitle = "Contact | Sudoké";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+	<Contact />
+</BaseLayout>
+
+<style is:global>
+	@reference '../styles/global.css';
+
+	header {
+		@apply bg-brand-primary-02/50 shadow-brand-primary/50;
+	}
+</style>

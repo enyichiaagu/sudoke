@@ -3,7 +3,7 @@
 @theme {
 	--default-font-family: "Outfit", "sans-serif";
 	--font-outfit: var(--default-font-family);
-	--font-lora: "Lora", serif;
+	--font-fred: "Fredericka the Great", serif;
 
 	/* COLORS */
 	--color-brand-bright: #f7f7f7;
@@ -21,8 +21,10 @@
 	--color-brand-primary-06: #2d00a6;
 	--color-brand-primary-07: #1a0260;
 
+	--color-brand-secondary: #E4FF30;
 	--color-brand-secondary-03: #f1ff95;
 	--color-brand-secondary-05: #d3f10b;
+	--color-brand-secondary-06: #A2B908;
 
 	/* CONTAINERS */
 	--container-wide: 80rem;

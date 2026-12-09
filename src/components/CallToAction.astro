@@ -1,0 +1,40 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<section class='sect bg-brand-primary-01 pt-0' id='cta'>
+	<div class='sect-content'>
+		<div class='cta-card flex flex-col items-center gap-6 px-10 md:gap-12 py-24 text-center'>
+			<p class='font-fred italic text-brand-bright text-2xl w-md max-w-full md:text-4xl md:max-w-lg'>
+				Ready to crush your competition with faster, and more effective
+				tools?
+			</p>
+			<a
+				href='/#contact'
+				class='btn bg-brand-secondary-06 text-brand-dark shadow-[0_2px_20px] shadow-brand-secondary/50 hover:bg-brand-dark hover:text-brand-secondary-06 hover:[&>svg]:text-brand-secondary-06'
+			>
+				<Icon
+					name='message'
+					class='mr-2 text-brand-primary-07 duration-150 hidden md:inline-block'
+					size={30}
+				/>
+				<Icon
+					name='message'
+					class='inline-block mr-3 text-brand-primary-07 duration-150 md:hidden'
+					size={18}
+				/>
+				<span class='align-middle'>Talk to us</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	@reference "../styles/global.css";
+
+	.cta-card {
+		@apply bg-[url(@images/landing/cta-gradient.png)] bg-cover bg-no-repeat rounded-lg mx-auto w-full max-w-4xl bg-brand-primary-01 shadow-lg shadow-brand-dark/50;
+		/* Background Image */
+		@apply bg-size-[300%] sm:bg-size-[160%] bg-center sm:bg-position-[50%_40%];
+	}
+</style>

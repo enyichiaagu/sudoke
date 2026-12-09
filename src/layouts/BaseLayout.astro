@@ -1,0 +1,36 @@
+---
+import BackToTop from "@components/BackToTop.astro";
+import Footer from "@components/Footer.astro";
+import Navigation from "@components/Navigation.astro";
+
+const { pageTitle } = Astro.props;
+---
+
+<html lang='en' class='scroll-smooth'>
+	<head>
+		<meta charset='utf-8' />
+		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+		<link rel='icon' href='/favicon.ico' />
+		<meta name='viewport' content='width=device-width' />
+		<link rel='preconnect' href='https://fonts.googleapis.com' />
+		<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+		<link
+			href='https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap'
+			rel='stylesheet'
+		/>
+		<link
+			href='https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap'
+			rel='stylesheet'
+		/>
+		<meta name='generator' content={Astro.generator} />
+		<title>{pageTitle}</title>
+	</head>
+	<body class='body-text font-normal bg-brand-bright' id='top'>
+		<Navigation />
+		<main>
+			<slot />
+			<Footer />
+		</main>
+		<BackToTop />
+	</body>
+</html>
