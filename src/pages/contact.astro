@@ -1,13 +1,109 @@
 ---
+export const prerender = false;
+import * as z from "zod";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Contact from "@components/Contact.astro";
+import { Icon } from "astro-icon/components";
 import "../styles/global.css";
+import { transporter } from "../services/mail";
+let success: boolean | undefined;
 
-const pageTitle = "Contact | Sudoké";
+const { GOOGLE_USER_EMAIL } = import.meta.env;
+
+if (Astro.request.method === "POST") {
+	try {
+		const data = await Astro.request.formData();
+		const email = data.get("email");
+		const message = data.get("message");
+
+		const FormSchema = z.object({
+			email: z.email(),
+			message: z.string().min(10),
+		});
+
+		const parsed = FormSchema.parse({ email, message });
+		const info = await transporter.sendMail({
+			from: `"Sudoke Website" <${GOOGLE_USER_EMAIL}>`,
+			to: GOOGLE_USER_EMAIL,
+			replyTo: parsed.email,
+			subject: "Prospective Client Request",
+			text: parsed.message,
+		});
+
+		if (info.messageId) {
+			success = true;
+		}
+	} catch (err) {
+		success = false;
+		if (err instanceof Error) console.error(err.message);
+	}
+}
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-	<Contact />
+<BaseLayout pageTitle='Contact | Sudoké'>
+	<section id='contact' class='sect'>
+		<div class='sect-content grid md:grid-cols-2 md:gap-12 xl:gap-16 md:h-140'>
+			<aside class='contact-bg md:p-10 h-full md:bg-brand-primary-07 text-inherit md:text-brand-bright text-center md:text-start'>
+				<h2 class='heading-1'>Contact Us</h2>
+				<p class='mt-3'>
+					Reach out to us and we'll be with you shortly.
+				</p>
+			</aside>
+
+			<form class='flex flex-col gap-6' method='post'>
+				{success !== undefined &&
+					(success ? (
+						<div class='bg-green-100 py-4 px-5 border-green-300 border text-green-800'>
+							<Icon
+								name='success'
+								class='inline-block mr-3 text-green-800'
+								size={24}
+							/>
+							Thank you for the request. Talk to you soon!
+						</div>
+					) : (
+						<div class='bg-red-100 py-4 px-5 border-red-200 border text-red-800'>
+							<Icon
+								name='error'
+								class='inline-block mr-3 text-red-800'
+								size={24}
+							/>
+							Something went wrong. Please try again.
+						</div>
+					))}
+				<span class='block'>
+					<label for='email' class='block mb-2'>
+						Email
+					</label>
+					<input
+						class='block w-full py-2.5 px-5 placeholder:text-brand-neutral-05 border-brand-neutral-03 border'
+						name='email'
+						type='email'
+						id='email'
+						placeholder='Input Email Here'
+						required
+					/>
+				</span>
+				<span class='block'>
+					<label for='message' class='block mb-2'>
+						Message
+					</label>
+					<textarea
+						placeholder='Write us a message'
+						rows='8'
+						class='block w-full resize-none p-5 border-brand-neutral-03 border placeholder:text-brand-neutral-05 font-serif'
+						minlength='10'
+						name='message'
+						id='message'
+					/>
+				</span>
+				<div class='text-center md:text-start'>
+					<button class='btn-primary inline-block'>
+						Send Message
+					</button>
+				</div>
+			</form>
+		</div>
+	</section>
 </BaseLayout>
 
 <style is:global>
@@ -15,5 +111,13 @@ const pageTitle = "Contact | Sudoké";
 
 	header {
 		@apply bg-brand-primary-02/50 shadow-brand-primary/50;
+	}
+</style>
+
+<style>
+	@reference '../styles/global.css';
+
+	.contact-bg {
+		@apply md:bg-[url(@images/noise.png),url(@images/landing/abstract.png)] bg-size-[auto,cover];
 	}
 </style>
