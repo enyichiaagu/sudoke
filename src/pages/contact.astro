@@ -5,15 +5,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { Icon } from "astro-icon/components";
 import "../styles/global.css";
 import { transporter } from "../services/mail";
+import { validateTurnstile } from "../services/captcha";
 let success: boolean | undefined;
 
-const { GOOGLE_USER_EMAIL } = import.meta.env;
+const { GOOGLE_USER_EMAIL, VITE_CAPTCHA_SITE_KEY } = import.meta.env;
 
 if (Astro.request.method === "POST") {
   try {
     const data = await Astro.request.formData();
     const email = data.get("email");
     const message = data.get("message");
+    const token = data.get("cf-turnstile-response") as string;
+    const captcha = await validateTurnstile(token, Astro.clientAddress);
+
+    if (!captcha.success) throw new Error("Captcha Failed");
 
     const FormSchema = z.object({
       email: z.email(),
@@ -40,6 +45,15 @@ if (Astro.request.method === "POST") {
 ---
 
 <BaseLayout pageTitle="Contact | Sudoké">
+  <Fragment slot="meta">
+    <link rel="preconnect" href="https://challenges.cloudflare.com" />
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
+  </Fragment>
+
   <section id="contact" class="sect">
     <div class="sect-content grid md:grid-cols-2 md:gap-12 xl:gap-16 md:h-140">
       <aside class="contact-bg md:p-10 h-full md:bg-brand-primary-07 text-inherit md:text-brand-bright text-center md:text-start">
@@ -94,13 +108,32 @@ if (Astro.request.method === "POST") {
             id="message"
           />
         </span>
+
+        <div
+          class="cf-turnstile text-center md:text-start"
+          data-sitekey={VITE_CAPTCHA_SITE_KEY}
+          data-theme="light"
+          data-appearance="interaction-only"
+          data-action="client-request"
+          data-callback="onCaptchaSuccess"
+        ></div>
+
         <div class="text-center md:text-start">
-          <button class="btn-primary inline-block">Send Message</button>
+          <button class="btn-primary inline-block" id="submit-btn" disabled>
+            Send Message
+          </button>
         </div>
       </form>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  const btn = document.getElementById("submit-btn");
+  function onCaptchaSuccess() {
+    btn.disabled = false;
+  }
+</script>
 
 <style is:global>
   @reference '../styles/global.css';

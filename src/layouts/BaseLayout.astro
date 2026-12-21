@@ -24,6 +24,8 @@ const { pageTitle } = Astro.props;
     />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
+
+    <slot name="meta" />
   </head>
   <body class="body-text font-normal bg-brand-bright" id="top">
     <Navigation />

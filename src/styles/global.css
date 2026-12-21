@@ -96,7 +96,7 @@
     }
 
     &:disabled {
-      @apply text-brand-neutral-02 shadow-none;
+      @apply text-brand-neutral-02;
     }
   }
 
@@ -123,11 +123,11 @@
 }
 
 @utility btn {
-  @apply block text-nowrap text-sm/normal md:text-base/normal tracking-[10%] uppercase py-2.5 px-7.5 w-fit font-medium text-brand-bright cursor-pointer transition border-none;
+  @apply block text-nowrap text-sm/normal md:text-base/normal tracking-[10%] uppercase py-2.5 px-7.5 w-fit font-medium text-brand-bright cursor-pointer transition border-none disabled:pointer-events-none disabled:shadow-none;
 }
 
 * {
-  /* border: 1px solid red; */
+  /*border: 1px solid red;*/
 }
 
 /* Random CSS Classes */
